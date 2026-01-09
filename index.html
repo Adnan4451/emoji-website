@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Meanings - Complete Emoji Dictionary & Copy Tool</title>
+    <meta name="description" content="Free emoji dictionary with meanings, names, and copy-paste tool. Search 5000+ emojis instantly.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>😊</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><span class="emoji">😊</span> EmojiMeanings.pro</h1>
+                <p>World's Largest Free Emoji Dictionary</p>
+            </div>
+            <nav>
+                <a href="#home" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="#search"><i class="fas fa-search"></i> Search</a>
+                <a href="#categories"><i class="fas fa-th"></i> Categories</a>
+                <a href="#tools"><i class="fas fa-tools"></i> Tools</a>
+                <a href="#blog"><i class="fas fa-blog"></i> Blog</a>
+            </nav>
+            <div class="header-buttons">
+                <button class="btn-dark" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i> Dark
+                </button>
+                <button class="btn-donate" onclick="showDonate()">
+                    <i class="fas fa-heart"></i> Donate
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Find Any Emoji Meaning in <span class="highlight">Seconds</span></h2>
+                <p class="subtitle">Search, copy, and learn 5000+ emojis with our free dictionary</p>
+                
+                <!-- Quick Stats -->
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">5,000+</div>
+                        <div class="stat-text">Emojis</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100K+</div>
+                        <div class="stat-text">Monthly Users</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-text">Satisfaction</div>
+                    </div>
+                </div>
+                
+                <!-- Search Box -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="emojiSearch" placeholder="Search emoji or meaning... 😊">
+                        <button class="search-btn" onclick="searchEmoji()">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                    <div class="quick-links">
+                        <span>Popular:</span>
+                        <a href="javascript:void(0)" onclick="showEmoji('😂')">😂 Laughing</a>
+                        <a href="javascript:void(0)" onclick="showEmoji('❤️')">❤️ Heart</a>
+                        <a href="javascript:void(0)" onclick="showEmoji('😍')">😍 Love</a>
+                        <a href="javascript:void(0)" onclick="showEmoji('🔥')">🔥 Fire</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Emojis -->
+    <section class="featured">
+        <div class="container">
+            <h3><i class="fas fa-fire"></i> Trending Emojis Today</h3>
+            <div class="emoji-grid" id="featuredEmojis">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h3><i class="fas fa-th-large"></i> Browse Categories</h3>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterByCategory('smileys')">
+                    <div class="category-icon">😀</div>
+                    <h4>Smileys & People</h4>
+                    <p class="count">235 emojis</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('animals')">
+                    <div class="category-icon">🐶</div>
+                    <h4>Animals & Nature</h4>
+                    <p class="count">150 emojis</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('food')">
+                    <div class="category-icon">🍕</div>
+                    <h4>Food & Drink</h4>
+                    <p class="count">120 emojis</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('travel')">
+                    <div class="category-icon">✈️</div>
+                    <h4>Travel & Places</h4>
+                    <p class="count">110 emojis</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('activities')">
+                    <div class="category-icon">⚽</div>
+                    <h4>Activities</h4>
+                    <p class="count">95 emojis</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('objects')">
+                    <div class="category-icon">💡</div>
+                    <h4>Objects</h4>
+                    <p class="count">215 emojis</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('symbols')">
+                    <div class="category-icon">❤️</div>
+                    <h4>Symbols</h4>
+                    <p class="count">300 emojis</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('flags')">
+                    <div class="category-icon">🇺🇸</div>
+                    <h4>Flags</h4>
+                    <p class="count">258 emojis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emoji Tools -->
+    <section class="tools" id="tools">
+        <div class="container">
+            <h3><i class="fas fa-magic"></i> Emoji Tools</h3>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="fas fa-copy"></i></div>
+                    <h4>Copy-Paste Tool</h4>
+                    <p>Extract and copy emojis from text</p>
+                    <button class="tool-btn" onclick="openTool('copy')">Open Tool</button>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="fas fa-keyboard"></i></div>
+                    <h4>Emoji Keyboard</h4>
+                    <p>Virtual keyboard for all emojis</p>
+                    <button class="tool-btn" onclick="openTool('keyboard')">Open Keyboard</button>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="fas fa-random"></i></div>
+                    <h4>Random Emoji</h4>
+                    <p>Get random emoji with meaning</p>
+                    <button class="tool-btn" onclick="getRandomEmoji()">Get Random</button>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="fas fa-search-plus"></i></div>
+                    <h4>Advanced Search</h4>
+                    <p>Search by color, category, year</p>
+                    <button class="tool-btn" onclick="openTool('advanced')">Advanced Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Copy Tool Section -->
+    <section class="copy-tool" id="copyTool" style="display: none;">
+        <div class="container">
+            <h3><i class="fas fa-copy"></i> Emoji Copy-Paste Tool</h3>
+            <div class="tool-wrapper">
+                <div class="input-section">
+                    <textarea id="textInput" placeholder="Paste your text here with emojis..."></textarea>
+                    <div class="tool-buttons">
+                        <button class="btn-primary" onclick="extractEmojis()">
+                            <i class="fas fa-filter"></i> Extract Emojis
+                        </button>
+                        <button class="btn-secondary" onclick="copyAllEmojis()">
+                            <i class="fas fa-copy"></i> Copy All
+                        </button>
+                        <button class="btn-clear" onclick="clearTool()">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+                <div class="output-section">
+                    <h4>Extracted Emojis</h4>
+                    <div id="emojiOutput" class="emoji-output">
+                        <!-- Emojis will appear here -->
+                    </div>
+                    <div class="output-info">
+                        <span id="emojiCount">0 emojis found</span>
+                        <button class="btn-small" onclick="copySelected()">Copy Selected</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Results -->
+    <section class="results" id="searchResults">
+        <div class="container">
+            <h3 id="resultsTitle"><i class="fas fa-search"></i> Search Results</h3>
+            <div class="results-grid" id="resultsContainer">
+                <!-- Results will load here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><span class="emoji">😊</span> EmojiMeanings.pro</h4>
+                    <p>Free emoji dictionary since 2024. Helping millions understand emojis better.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#contact">Contact Us</a>
+                    <a href="#api">API Access</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="#guide">Emoji Guide</a>
+                    <a href="#combinations">Emoji Combos</a>
+                    <a href="#history">Emoji History</a>
+                    <a href="#new">New Emojis 2024</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <a href="javascript:void(0)" onclick="openTool('copy')">Copy Tool</a>
+                    <a href="javascript:void(0)" onclick="openTool('keyboard')">Keyboard</a>
+                    <a href="javascript:void(0)" onclick="openTool('advanced')">Advanced Search</a>
+                    <a href="javascript:void(0)" onclick="getRandomEmoji()">Random Emoji</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 EmojiMeanings.pro - All emoji designs are copyright of their respective owners.</p>
+                <p>This website is for educational purposes. We are not affiliated with Unicode.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
